@@ -2,6 +2,7 @@ import { APP_VERSION, GITHUB_LATEST_RELEASE_URL } from './appInfo';
 
 const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/kylesantos0411/HerCare/releases/latest';
 const APK_ASSET_PATTERN = /\.apk$/i;
+export const APP_UPDATE_SNOOZE_MS = 12 * 60 * 60 * 1000;
 
 export interface AppUpdateInfo {
   version: string;
@@ -9,6 +10,11 @@ export interface AppUpdateInfo {
   releaseUrl: string;
   apkUrl: string | null;
   publishedAt: string | null;
+}
+
+export interface AppUpdateSnoozeState {
+  version: string;
+  until: number;
 }
 
 interface GitHubReleaseAsset {
@@ -106,8 +112,20 @@ export function hasNewerAppUpdate(update: AppUpdateInfo | null, currentVersion =
   return compareAppVersions(update.version, currentVersion) > 0;
 }
 
+export function isAppUpdateSnoozed(
+  update: AppUpdateInfo | null,
+  snoozeState: AppUpdateSnoozeState | null,
+  now = Date.now(),
+) {
+  if (!update || !snoozeState) {
+    return false;
+  }
+
+  return snoozeState.version === update.version && snoozeState.until > now;
+}
+
 export function openAppUpdatePage(update: AppUpdateInfo) {
-  const targetUrl = update.releaseUrl || GITHUB_LATEST_RELEASE_URL;
+  const targetUrl = update.apkUrl || update.releaseUrl || GITHUB_LATEST_RELEASE_URL;
   const openedWindow = window.open(targetUrl, '_blank', 'noopener,noreferrer');
 
   if (!openedWindow) {

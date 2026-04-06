@@ -1,80 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --bg-shell: #f6e3ec;
-  --bg-primary: #fffafc;
-  --bg-secondary: #f7eef2;
-  --bg-card: #ffffff;
-  --bg-card-elevated: #ffffff;
-  --bg-nav: rgba(255, 255, 255, 0.95);
-  --bg-muted: #f0f0f0;
+  --bg-shell: #ddd6cf;
+  --bg-primary: #fbf8f2;
+  --bg-secondary: #efe8df;
+  --bg-card: rgba(255, 252, 247, 0.88);
+  --bg-card-elevated: rgba(255, 249, 243, 0.94);
+  --bg-nav: rgba(251, 247, 240, 0.82);
+  --bg-muted: #e4ddd5;
 
-  --color-primary: #e39ab6;
-  --color-primary-strong: #d983a4;
-  --color-primary-light: #f6d9e5;
-  --color-secondary: #cfa1b7;
-  --color-secondary-light: #f4e2ea;
-  --color-accent: #f4b0c8;
-  --color-accent-light: #fde9f1;
+  --color-primary: #7a4e63;
+  --color-primary-strong: #5f3649;
+  --color-primary-light: #efe3e8;
+  --color-secondary: #72897d;
+  --color-secondary-light: #e4ece7;
+  --color-accent: #c5855d;
+  --color-accent-light: #f3e2d7;
 
-  --text-main: #564553;
-  --text-muted: #9b7f90;
-  --text-on-brand: #ffffff;
+  --text-main: #221c1d;
+  --text-muted: #72686a;
+  --text-subtle: #978b8d;
+  --text-on-brand: #fff9f5;
 
-  --radius-card: 24px;
-  --radius-btn: 50px;
-  --border-soft: #f0dfe8;
-  --border-strong: #ddd;
-  --app-frame-border: #ffffff;
-  --brand-overlay: rgba(255, 255, 255, 0.1);
-  --toggle-track: #e5e5ea;
-  --placeholder: #bbb;
-  --danger: #ff3b30;
-  --status-muted: #e0e0e0;
-  --shadow-soft: 0 8px 30px rgba(227, 154, 182, 0.15);
-  --shadow-card: 0 4px 20px rgba(227, 154, 182, 0.08);
-  --shadow-brand: 0 4px 15px rgba(227, 154, 182, 0.4);
-  --shadow-nav: 0 -4px 30px rgba(227, 154, 182, 0.1);
-  --shadow-frame: 0 0 50px rgba(0, 0, 0, 0.1);
-  --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.03);
-  --shadow-focus: 0 4px 16px rgba(227, 154, 182, 0.15);
+  --radius-card: 30px 30px 18px 30px;
+  --radius-btn: 999px;
+  --border-soft: rgba(79, 55, 67, 0.12);
+  --border-strong: rgba(79, 55, 67, 0.18);
+  --app-frame-border: rgba(255, 252, 247, 0.68);
+  --brand-overlay: rgba(255, 255, 255, 0.14);
+  --toggle-track: #d7d1c8;
+  --placeholder: #a89a9d;
+  --danger: #ca5b58;
+  --status-muted: #ddd3ca;
+  --shell-gradient-top: #e7dfd7;
+  --shell-glow-primary: rgba(122, 78, 99, 0.14);
+  --shell-glow-secondary: rgba(114, 137, 125, 0.14);
+  --shell-overlay-primary: rgba(255, 255, 255, 0.46);
+  --shell-overlay-secondary: rgba(197, 133, 93, 0.14);
+  --shell-overlay-tertiary: rgba(122, 78, 99, 0.1);
+  --root-top-overlay: rgba(255, 255, 255, 0.62);
+  --root-mid-overlay: rgba(255, 249, 242, 0.96);
+  --root-accent-glow: rgba(122, 78, 99, 0.08);
+  --root-grid-line: rgba(255, 255, 255, 0.04);
+  --root-top-highlight: rgba(255, 255, 255, 0.58);
 
-  --font-heading: 'Georgia', serif;
-  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --shadow-soft: 0 20px 44px rgba(58, 38, 46, 0.12);
+  --shadow-card: 0 18px 38px rgba(58, 38, 46, 0.08);
+  --shadow-brand: 0 16px 32px rgba(95, 54, 73, 0.2);
+  --shadow-nav: 0 18px 40px rgba(40, 24, 32, 0.14);
+  --shadow-frame: 0 30px 90px rgba(24, 18, 20, 0.18);
+  --shadow-subtle: 0 10px 24px rgba(40, 24, 32, 0.06);
+  --shadow-focus:
+    0 0 0 4px rgba(122, 78, 99, 0.14),
+    0 16px 30px rgba(40, 24, 32, 0.12);
+
+  --font-heading: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-body: 'Manrope', 'Aptos', 'Segoe UI Variable Text', 'Trebuchet MS', sans-serif;
 }
 
 body.night-shift-theme {
   color-scheme: dark;
-  --bg-shell: #100d12;
-  --bg-primary: #171219;
-  --bg-secondary: #201922;
-  --bg-card: #1d1620;
-  --bg-card-elevated: #261d28;
-  --bg-nav: rgba(20, 16, 22, 0.94);
-  --bg-muted: #2b2330;
-  --color-primary: #9d7388;
-  --color-primary-strong: #865e72;
-  --color-primary-light: #312631;
-  --color-secondary: #90a79b;
-  --color-secondary-light: #24302b;
-  --color-accent: #d7a2b8;
-  --color-accent-light: #3d2834;
-  --text-main: #f7eef3;
-  --text-muted: #c0aebb;
-  --text-on-brand: #fff7fb;
-  --border-soft: #3c303c;
-  --border-strong: #52414d;
-  --app-frame-border: #211920;
+  --bg-shell: #110f12;
+  --bg-primary: #181318;
+  --bg-secondary: #231c23;
+  --bg-card: rgba(30, 24, 29, 0.96);
+  --bg-card-elevated: rgba(37, 29, 35, 0.98);
+  --bg-nav: rgba(20, 16, 20, 0.9);
+  --bg-muted: #2f262e;
+
+  --color-primary: #c89ab0;
+  --color-primary-strong: #e5c0d0;
+  --color-primary-light: rgba(84, 58, 70, 0.82);
+  --color-secondary: #a6b9b0;
+  --color-secondary-light: rgba(51, 66, 59, 0.76);
+  --color-accent: #d8aa88;
+  --color-accent-light: rgba(84, 56, 40, 0.76);
+
+  --text-main: #f7efe9;
+  --text-muted: #d0c1c6;
+  --text-subtle: #a999a0;
+  --text-on-brand: #fff7f3;
+
+  --border-soft: rgba(230, 209, 218, 0.12);
+  --border-strong: rgba(230, 209, 218, 0.18);
+  --app-frame-border: rgba(44, 36, 42, 0.84);
   --brand-overlay: rgba(255, 255, 255, 0.08);
-  --toggle-track: #3f3440;
-  --placeholder: #8f7d89;
-  --danger: #ff7a74;
-  --status-muted: #645560;
-  --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.32);
-  --shadow-card: 0 12px 28px rgba(7, 5, 15, 0.35);
-  --shadow-brand: 0 10px 24px rgba(126, 87, 107, 0.32);
-  --shadow-nav: 0 -8px 30px rgba(5, 4, 12, 0.45);
-  --shadow-frame: 0 0 60px rgba(0, 0, 0, 0.35);
-  --shadow-subtle: 0 10px 28px rgba(5, 4, 12, 0.24);
-  --shadow-focus: 0 10px 24px rgba(126, 87, 107, 0.22);
+  --toggle-track: #463a44;
+  --placeholder: #807179;
+  --danger: #ff8e89;
+  --status-muted: #574b54;
+  --shell-gradient-top: #161116;
+  --shell-glow-primary: rgba(200, 154, 176, 0.12);
+  --shell-glow-secondary: rgba(166, 185, 176, 0.08);
+  --shell-overlay-primary: rgba(255, 255, 255, 0.04);
+  --shell-overlay-secondary: rgba(216, 170, 136, 0.05);
+  --shell-overlay-tertiary: rgba(200, 154, 176, 0.06);
+  --root-top-overlay: rgba(39, 30, 38, 0.9);
+  --root-mid-overlay: rgba(26, 20, 25, 0.98);
+  --root-accent-glow: rgba(200, 154, 176, 0.08);
+  --root-grid-line: rgba(255, 255, 255, 0.025);
+  --root-top-highlight: rgba(255, 255, 255, 0.04);
+
+  --shadow-soft: 0 24px 54px rgba(4, 3, 6, 0.34);
+  --shadow-card: 0 18px 38px rgba(4, 3, 6, 0.28);
+  --shadow-brand: 0 16px 32px rgba(12, 7, 12, 0.34);
+  --shadow-nav: 0 22px 44px rgba(4, 3, 6, 0.36);
+  --shadow-frame: 0 28px 86px rgba(4, 3, 6, 0.42);
+  --shadow-subtle: 0 12px 24px rgba(4, 3, 6, 0.18);
+  --shadow-focus:
+    0 0 0 4px rgba(200, 154, 176, 0.14),
+    0 18px 30px rgba(4, 3, 6, 0.26);
 }
 
 * {
@@ -83,37 +118,90 @@ body.night-shift-theme {
   padding: 0;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+}
+
 body {
-  font-family: var(--font-body);
-  background-color: var(--bg-shell);
-  color: var(--text-main);
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  margin: 0;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at top left, var(--shell-glow-primary), transparent 34%),
+    radial-gradient(circle at bottom right, var(--shell-glow-secondary), transparent 32%),
+    linear-gradient(180deg, var(--shell-gradient-top) 0%, var(--bg-shell) 100%);
+  color: var(--text-main);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, var(--shell-overlay-primary), transparent 26%),
+    radial-gradient(circle at 85% 10%, var(--shell-overlay-secondary), transparent 22%),
+    radial-gradient(circle at 50% 90%, var(--shell-overlay-tertiary), transparent 30%);
+}
+
 #root {
-  width: 100%;
-  max-width: 414px;
-  height: 100vh;
-  max-height: 896px;
-  background-color: var(--bg-primary);
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  box-shadow: var(--shadow-frame);
   display: flex;
   flex-direction: column;
+  max-width: 428px;
+  height: 100vh;
+  max-height: 920px;
+  background:
+    linear-gradient(180deg, var(--root-top-overlay) 0%, var(--root-mid-overlay) 18%, var(--bg-primary) 100%);
+  box-shadow: var(--shadow-frame);
+  border: 1px solid transparent;
   transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
+#root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top right, var(--root-accent-glow), transparent 26%),
+    repeating-linear-gradient(
+      180deg,
+      var(--root-grid-line) 0,
+      var(--root-grid-line) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  opacity: 0.7;
+}
+
+#root::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 140px;
+  pointer-events: none;
+  background: radial-gradient(circle at top, var(--root-top-highlight), transparent 70%);
+}
+
 @media (min-width: 480px) {
+  body {
+    padding: 18px 0;
+  }
+
   #root {
-    height: 90vh;
-    border-radius: 40px;
-    border: 8px solid var(--app-frame-border);
+    height: min(92vh, 920px);
+    border-radius: 42px;
+    border-color: var(--app-frame-border);
   }
 }
 
@@ -122,22 +210,76 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   margin-bottom: 0.5rem;
 }
 
 p {
-  line-height: 1.5;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role='button']:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
 }
 
 .view-container {
+  position: relative;
+  z-index: 1;
   flex: 1;
   overflow-y: auto;
-  padding: 24px 24px 100px 24px;
+  padding: 28px 22px 116px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 18px;
+}
+
+.page-header::after {
+  content: '';
+  width: 76px;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, transparent 100%);
+}
+
+.page-header h1 {
+  font-size: clamp(30px, 7vw, 42px);
+  margin: 0;
+}
+
+.page-header .subtitle {
+  max-width: 34ch;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.text-muted {
+  color: var(--text-muted);
 }
 
 ::-webkit-scrollbar {
-  width: 0px;
+  width: 0;
   background: transparent;
 }
 

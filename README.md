@@ -1,19 +1,26 @@
 # HerCare
 
-HerCare is a soft, supportive care companion app built for a girlfriend who works long and draining shifts. It brings together shift planning, wellness tracking, partner check-ins, and a gentle study timer in one calm mobile experience.
+HerCare now supports two app variants from the same codebase:
+
+- `HerCare`: the original personal app with partner check-ins, partner view, and the private comfort-message space
+- `HerCare Essentials`: a simplified version for broader users that keeps the core tracking features without partner connections or personal message screens
 
 ![HerCare logo](design/logo/HerCare.png)
 
-## What It Does
+## Core Features
 
 - Shift planning for upcoming duty schedules
 - Today's wellness tracking for water, sleep, mood, and meals
 - Smart insight cards based on recent wellness signals
-- Quick Partner Check-In with message presets and optional location sharing
 - Quick Focus with a flexible Pomodoro flow: `2m`, `5m`, `10m`, `25m`
 - Study alerts with in-app sound, vibration, and Android local notifications
-- Partner View so the connected partner can see shared care updates, including live study status
 - Night-shift friendly dark mode styling
+
+## Personal-Only Features
+
+- Quick Partner Check-In with message presets and optional location sharing
+- Partner View so the connected partner can see shared care updates, including live study status
+- The `You` tab with private comfort messages and open-when cards
 
 ## Main Screens
 
@@ -56,19 +63,31 @@ VITE_FIREBASE_MESSAGING_SENDER_ID=your-messaging-sender-id
 VITE_FIREBASE_APP_ID=your-app-id
 ```
 
-### 3. Run the web app
+### 3. Run the original personal app
 
 ```bash
 npm run dev
 ```
 
-### 4. Build production web assets
+### 4. Run the simplified app
+
+```bash
+npm run dev:simple
+```
+
+### 5. Build production web assets
 
 ```bash
 npm run build
 ```
 
-### 5. Build the signed Android release APK
+### 6. Build production web assets for the simplified app
+
+```bash
+npm run build:simple
+```
+
+### 7. Build the signed Android release APK
 
 ```bash
 npm run apk:release
@@ -78,7 +97,17 @@ The shareable APK is generated at:
 
 `android/app/build/outputs/apk/release/HerCare-v1.0.0-release.apk`
 
-### 6. Build the signed Android App Bundle
+### 8. Build the simplified Android debug APK
+
+```bash
+npm run apk:simple:debug
+```
+
+The shareable APK is generated at:
+
+`android/app/build/outputs/apk/debug/HerCare-Essentials-v1.0.1.apk`
+
+### 9. Build the signed Android App Bundle
 
 ```bash
 npm run aab:release
@@ -97,10 +126,15 @@ The Play Store bundle is generated at:
 ## Useful Scripts
 
 - `npm run dev` - start the Vite dev server
+- `npm run dev:simple` - start the simplified app variant
 - `npm run build` - run TypeScript build and Vite production build
+- `npm run build:simple` - build the simplified app variant
 - `npm run apk:debug` - build the debug APK
+- `npm run apk:simple:debug` - build the simplified debug APK
 - `npm run apk:release` - build the signed release APK
+- `npm run apk:simple:release` - build the simplified signed release APK
 - `npm run aab:release` - build the signed release App Bundle
+- `npm run aab:simple:release` - build the simplified signed release App Bundle
 - `npm run push:deploy` - deploy Firebase functions only
 - `npm run lint` - run ESLint
 

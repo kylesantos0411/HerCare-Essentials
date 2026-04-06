@@ -23,7 +23,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange, sh
   }
 
   return (
-    <div className="bottom-nav-container">
+    <div
+      className="bottom-nav-container"
+      style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+    >
       {tabs.map((tab) => {
         const Icon = tab.icon;
         const isActive = activeTab === tab.id;
@@ -34,6 +37,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabChange, sh
             className={classNames('nav-item', { active: isActive })}
             onClick={() => onTabChange(tab.id)}
             type="button"
+            aria-current={isActive ? 'page' : undefined}
           >
             <div className="nav-icon-wrapper">
               <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />

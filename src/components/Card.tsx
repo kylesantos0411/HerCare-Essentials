@@ -11,10 +11,22 @@ interface CardProps {
 }
 
 export const Card: React.FC<CardProps> = ({ children, className, variant = 'default', onClick, style }) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!onClick) {
+      return;
+    }
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onClick();
+    }
+  };
+
   return (
-    <div 
-      className={classNames('hercare-card', `variant-${variant}`, className)} 
+    <div
+      className={classNames('hercare-card', `variant-${variant}`, className)}
       onClick={onClick}
+      onKeyDown={handleKeyDown}
       style={style}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}

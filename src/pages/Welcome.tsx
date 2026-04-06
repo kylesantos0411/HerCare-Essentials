@@ -13,18 +13,35 @@ interface WelcomeProps {
 
 export const Welcome: React.FC<WelcomeProps> = ({ onNext, onBack, onPartnerView, showPartnerView }) => {
   const personalTone = APP_VARIANT_CONFIG.features.personalTone;
+  const welcomeHighlights = personalTone
+    ? ['Shift support', 'Partner care', 'Focus resets']
+    : ['Hydration', 'Shift tracking', 'Recovery habits'];
 
   return (
     <div className="welcome-container">
+      <div className="welcome-kicker-row">
+        <span className="welcome-kicker">{personalTone ? 'Private Care Board' : 'Care Essentials'}</span>
+        <span className="welcome-kicker secondary">{showPartnerView ? 'Personal Mode' : 'Simple Mode'}</span>
+      </div>
+
       <div className="welcome-graphics">
         <div className="welcome-circle main-circle">
           <Stethoscope size={64} className="welcome-illustration" />
         </div>
+        <div className="welcome-data-card welcome-data-card-primary">
+          <span>Ready</span>
+          <strong>{personalTone ? 'For long shifts' : 'For everyday care'}</strong>
+        </div>
+        <div className="welcome-data-card welcome-data-card-secondary">
+          <span>Tracks</span>
+          <strong>{personalTone ? 'Rest, meals, study' : 'The basics that matter'}</strong>
+        </div>
         <div className="welcome-circle decor-1"></div>
         <div className="welcome-circle decor-2"></div>
       </div>
-      
+
       <div className="welcome-text-section">
+        <p className="welcome-eyebrow">{personalTone ? 'Soft support, built into the day' : 'A calm tool for staying steady'}</p>
         <h1 className="welcome-heading">
           {personalTone ? 'This is for you, baby.' : 'Your simple care space.'}
         </h1>
@@ -47,8 +64,14 @@ export const Welcome: React.FC<WelcomeProps> = ({ onNext, onBack, onPartnerView,
             </>
           )}
         </p>
+
+        <div className="welcome-highlights">
+          {welcomeHighlights.map((highlight) => (
+            <span key={highlight}>{highlight}</span>
+          ))}
+        </div>
       </div>
-      
+
       <div className="welcome-actions">
         <Button variant="primary" fullWidth onClick={onNext} className="mb-12">Get Started</Button>
         {showPartnerView && (

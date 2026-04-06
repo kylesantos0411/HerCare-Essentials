@@ -35,11 +35,11 @@ export const AppUpdatePrompt: React.FC<AppUpdatePromptProps> = ({ update, onLate
 
         <div className="app-update-actions">
           <Button variant="secondary" fullWidth onClick={onLater}>
-            Later
+            Remind Me Later
           </Button>
           <Button variant="primary" fullWidth onClick={onOpenUpdate}>
             <Download size={16} />
-            Open GitHub
+            Get Update
           </Button>
         </div>
       </Card>

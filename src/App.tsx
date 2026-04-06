@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
 import { AppUpdatePrompt } from './components/AppUpdatePrompt';
 import { BottomNav } from './components/BottomNav';
@@ -29,7 +29,15 @@ import { APP_VARIANT_CONFIG } from './config/appVariant';
 import { useCurrentDayKey } from './hooks/useCurrentDayKey';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { APP_VERSION } from './utils/appInfo';
-import { fetchLatestAppUpdate, hasNewerAppUpdate, openAppUpdatePage, type AppUpdateInfo } from './utils/appUpdate';
+import {
+  APP_UPDATE_SNOOZE_MS,
+  fetchLatestAppUpdate,
+  hasNewerAppUpdate,
+  isAppUpdateSnoozed,
+  openAppUpdatePage,
+  type AppUpdateInfo,
+  type AppUpdateSnoozeState,
+} from './utils/appUpdate';
 import { syncLowSleepAlert, syncScheduledCareNotifications } from './utils/careNotifications';
 import { getInitialMealEntries, type MealEntry } from './utils/meals';
 import type { NoteCategory } from './utils/notes';
@@ -47,10 +55,13 @@ import {
   completeStudyTimer,
   createStudyTimerState,
   getStudyRemainingSeconds,
+  isLegacyStudyPresetMinutes,
+  migrateLegacyStudyTimerState,
   pauseStudyTimer,
   resetStudyTimer,
   selectStudyPreset,
   startStudyTimer,
+  STUDY_PRESET_VERSION,
   type StudyPresetMinutes,
   type StudyTimerState,
 } from './utils/study';
@@ -84,6 +95,7 @@ type AppTab =
 
 const SUPPORTS_PARTNER_FEATURES = APP_VARIANT_CONFIG.features.partnerConnections;
 const SHOW_SUPPORT_TAB = APP_VARIANT_CONFIG.features.personalSupportTab;
+const APP_UPDATE_AUTO_CHECK_COOLDOWN_MS = 60 * 1000;
 
 function App() {
   const { dayKey, referenceDate } = useCurrentDayKey();
@@ -116,11 +128,23 @@ function App() {
   const [sleepTargetHours] = useLocalStorage('hercare_sleep_target_hours', 7.5);
   const [scheduledShifts] = useLocalStorage<ShiftEntry[]>('hercare_scheduled_shifts', []);
   const [studyTimer, setStudyTimer] = useLocalStorage<StudyTimerState>('hercare_study_timer', createStudyTimerState());
-  const [dismissedUpdateVersion, setDismissedUpdateVersion] = useLocalStorage('hercare_update_prompt_dismissed_for', '');
+  const [studyPresetVersion, setStudyPresetVersion] = useLocalStorage('hercare_study_preset_version', 1);
+  const [snoozedAppUpdate, setSnoozedAppUpdate] = useLocalStorage<AppUpdateSnoozeState>(
+    'hercare_update_prompt_snooze',
+    {
+      version: '',
+      until: 0,
+    },
+  );
   const [isDocumentVisible, setIsDocumentVisible] = useState(
     () => typeof document === 'undefined' || document.visibilityState === 'visible',
   );
   const [availableAppUpdate, setAvailableAppUpdate] = useState<AppUpdateInfo | null>(null);
+  const [isCheckingForAppUpdate, setIsCheckingForAppUpdate] = useState(false);
+  const [appUpdateStatusMessage, setAppUpdateStatusMessage] = useState('');
+  const [appUpdateStatusTone, setAppUpdateStatusTone] = useState<'neutral' | 'success' | 'warning' | 'error'>(
+    'neutral',
+  );
   const [appState, setAppState] = useState<AppState>(
     SUPPORTS_PARTNER_FEATURES && partnerViewerEnabled && partnerViewCode
       ? 'partner_dashboard'
@@ -133,9 +157,76 @@ function App() {
   const [selectedOpenWhenId, setSelectedOpenWhenId] = useState<string | null>(null);
   const [noteEditorCategory, setNoteEditorCategory] = useState<NoteCategory | null>(null);
   const lastHandledStudyCompletionAtRef = useRef(studyTimer.completedAt);
-  const hasCheckedForAppUpdateRef = useRef(false);
+  const lastAutoUpdateCheckAtRef = useRef(0);
+  const appUpdateCheckRequestIdRef = useRef(0);
   const latestSleepLog = getLatestSleepLog(sleepLogs);
   const studyAlertsAllowed = notificationsEnabled && studyAlertsEnabled;
+
+  const checkForAppUpdates = useCallback(
+    async ({ manual = false }: { manual?: boolean } = {}) => {
+      const now = Date.now();
+
+      if (!manual && now - lastAutoUpdateCheckAtRef.current < APP_UPDATE_AUTO_CHECK_COOLDOWN_MS) {
+        return;
+      }
+
+      if (!manual) {
+        lastAutoUpdateCheckAtRef.current = now;
+      }
+
+      const requestId = appUpdateCheckRequestIdRef.current + 1;
+      appUpdateCheckRequestIdRef.current = requestId;
+      setIsCheckingForAppUpdate(true);
+
+      try {
+        const update = await fetchLatestAppUpdate();
+
+        if (appUpdateCheckRequestIdRef.current !== requestId) {
+          return;
+        }
+
+        if (!hasNewerAppUpdate(update, APP_VERSION)) {
+          setAvailableAppUpdate(null);
+
+          if (manual) {
+            setAppUpdateStatusTone('success');
+            setAppUpdateStatusMessage(`You're already on the latest version, ${APP_VERSION}.`);
+          }
+
+          return;
+        }
+
+        if (!update) {
+          return;
+        }
+
+        const snoozed = isAppUpdateSnoozed(update, snoozedAppUpdate, now);
+
+        setAppUpdateStatusTone('warning');
+        setAppUpdateStatusMessage(`Version ${update.version} is ready to install from GitHub.`);
+
+        if (manual || !snoozed) {
+          setAvailableAppUpdate(update);
+        } else {
+          setAvailableAppUpdate(null);
+        }
+      } catch {
+        if (appUpdateCheckRequestIdRef.current !== requestId) {
+          return;
+        }
+
+        if (manual) {
+          setAppUpdateStatusTone('error');
+          setAppUpdateStatusMessage('Could not check GitHub for updates right now. Try again in a bit.');
+        }
+      } finally {
+        if (appUpdateCheckRequestIdRef.current === requestId) {
+          setIsCheckingForAppUpdate(false);
+        }
+      }
+    },
+    [snoozedAppUpdate],
+  );
 
   useEffect(() => {
     const isPartnerFlow =
@@ -163,35 +254,31 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (appState !== 'main' || hasCheckedForAppUpdateRef.current) {
+    if (appState !== 'main' || !isDocumentVisible) {
       return;
     }
 
-    hasCheckedForAppUpdateRef.current = true;
-    const abortController = new AbortController();
+    void checkForAppUpdates();
+  }, [appState, checkForAppUpdates, isDocumentVisible]);
 
-    void (async () => {
-      try {
-        const update = await fetchLatestAppUpdate(abortController.signal);
+  useEffect(() => {
+    if (studyPresetVersion >= STUDY_PRESET_VERSION) {
+      return;
+    }
 
-        if (!hasNewerAppUpdate(update, APP_VERSION)) {
-          return;
-        }
+    if (
+      isLegacyStudyPresetMinutes(studyTimer.selectedMinutes) &&
+      (studyTimer.status === 'running' || studyTimer.status === 'paused')
+    ) {
+      return;
+    }
 
-        if (!update || dismissedUpdateVersion === update.version) {
-          return;
-        }
+    if (isLegacyStudyPresetMinutes(studyTimer.selectedMinutes)) {
+      setStudyTimer((currentTimer) => migrateLegacyStudyTimerState(currentTimer));
+    }
 
-        setAvailableAppUpdate(update);
-      } catch {
-        // Ignore quiet update-check failures like offline mode or rate limits.
-      }
-    })();
-
-    return () => {
-      abortController.abort();
-    };
-  }, [appState, dismissedUpdateVersion]);
+    setStudyPresetVersion(STUDY_PRESET_VERSION);
+  }, [setStudyPresetVersion, setStudyTimer, studyPresetVersion, studyTimer.selectedMinutes, studyTimer.status]);
 
   useEffect(() => {
     if (studyTimer.status !== 'running' || !studyTimer.endsAt) {
@@ -532,7 +619,12 @@ function App() {
 
   const handleDismissAppUpdate = () => {
     if (availableAppUpdate) {
-      setDismissedUpdateVersion(availableAppUpdate.version);
+      setSnoozedAppUpdate({
+        version: availableAppUpdate.version,
+        until: Date.now() + APP_UPDATE_SNOOZE_MS,
+      });
+      setAppUpdateStatusTone('neutral');
+      setAppUpdateStatusMessage(`Okay, I'll remind you again about version ${availableAppUpdate.version} a little later.`);
     }
 
     setAvailableAppUpdate(null);
@@ -543,7 +635,12 @@ function App() {
       return;
     }
 
-    setDismissedUpdateVersion(availableAppUpdate.version);
+    setSnoozedAppUpdate({
+      version: availableAppUpdate.version,
+      until: Date.now() + APP_UPDATE_SNOOZE_MS,
+    });
+    setAppUpdateStatusTone('warning');
+    setAppUpdateStatusMessage(`Opening the GitHub download for version ${availableAppUpdate.version}.`);
     openAppUpdatePage(availableAppUpdate);
     setAvailableAppUpdate(null);
   };
@@ -607,6 +704,10 @@ function App() {
             nightShiftEnabled={nightShiftEnabled}
             onNightShiftChange={setNightShiftEnabled}
             showPartnerTools={SUPPORTS_PARTNER_FEATURES}
+            onCheckForUpdates={() => void checkForAppUpdates({ manual: true })}
+            isCheckingForUpdates={isCheckingForAppUpdate}
+            appUpdateStatusMessage={appUpdateStatusMessage}
+            appUpdateStatusTone={appUpdateStatusTone}
             onLogout={() => {
               setIsLoggedIn(false);
               setActiveTab('home');
@@ -652,6 +753,10 @@ function App() {
               nightShiftEnabled={nightShiftEnabled}
               onNightShiftChange={setNightShiftEnabled}
               showPartnerTools={false}
+              onCheckForUpdates={() => void checkForAppUpdates({ manual: true })}
+              isCheckingForUpdates={isCheckingForAppUpdate}
+              appUpdateStatusMessage={appUpdateStatusMessage}
+              appUpdateStatusTone={appUpdateStatusTone}
               onLogout={() => {
                 setIsLoggedIn(false);
                 setActiveTab('home');

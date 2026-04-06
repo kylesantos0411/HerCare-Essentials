@@ -217,6 +217,16 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, studyTimer, showPartnerT
   const focusActionLabel = studyTimer.status === 'running' ? 'Return to Timer' : 'Open Study';
   const personalTone = APP_VARIANT_CONFIG.features.personalTone;
   const greetingName = name.trim();
+  const dayLabel = currentTime.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
+  const timeLabel = currentTime.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  const boardStatus = nextShiftStatus ?? (nextShift ? 'Upcoming' : 'No shift planned');
 
   useEffect(() => {
     const timerId = window.setInterval(() => {
@@ -300,6 +310,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, studyTimer, showPartnerT
     <div className="home-container">
       <header className="home-header">
         <div className="greeting">
+          <p className="home-kicker">{personalTone ? 'Care board' : 'Daily care board'}</p>
           <h1>{greetingName ? `Hi, ${greetingName}!` : 'Hi there!'}</h1>
           <p className="subtitle">{timeBasedGreeting}</p>
         </div>
@@ -313,8 +324,24 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, studyTimer, showPartnerT
         </div>
       </header>
 
+      <section className="home-ledger" aria-label="Today overview">
+        <div className="home-ledger-cell">
+          <span>Today</span>
+          <strong>{dayLabel}</strong>
+        </div>
+        <div className="home-ledger-cell">
+          <span>Local time</span>
+          <strong>{timeLabel}</strong>
+        </div>
+        <div className="home-ledger-cell highlight">
+          <span>Status</span>
+          <strong>{boardStatus}</strong>
+        </div>
+      </section>
+
       <section className="shift-section">
         <Card variant="primary" className="shift-card">
+          <p className="shift-card-kicker">{nextShift ? 'Next shift' : 'Shift planning'}</p>
           <div className="shift-header">
             <Moon className="shift-icon" />
             <h2>{nextShift ? nextShift.type : 'Shift Planning'}</h2>
@@ -337,9 +364,14 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, studyTimer, showPartnerT
       </section>
 
       <div className="wellness-snapshot">
-        <h3>Today's Wellness</h3>
+        <div className="home-section-header">
+          <h3>Today's Wellness</h3>
+          <button type="button" className="home-section-link" onClick={() => onNavigate('wellness')}>
+            Open
+          </button>
+        </div>
         <div className="snapshot-cards">
-          <Card variant="secondary" className="snapshot-card">
+          <Card variant="secondary" className="snapshot-card snapshot-card-hydration">
             <Droplet size={20} />
             <span>Hydration</span>
             <strong>
@@ -348,13 +380,13 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, studyTimer, showPartnerT
             <small>{hydrationContext}</small>
           </Card>
 
-          <Card variant="accent" className="snapshot-card">
+          <Card variant="accent" className="snapshot-card snapshot-card-mood">
             <Smile size={20} />
             <span>Mood</span>
             <strong>{moodLabels[displayedMood]}</strong>
           </Card>
 
-          <Card className="snapshot-card">
+          <Card className="snapshot-card snapshot-card-sleep">
             <Moon size={20} color="var(--color-primary)" />
             <span>Sleep</span>
             <strong>{sleepSummary}</strong>
@@ -366,7 +398,12 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, studyTimer, showPartnerT
         <Card className="insight-card">
           <p className="insight-kicker">Smart insight</p>
           <p className="insight-message">{insightMessage}</p>
-          <p className="insight-context">Based on your latest wellness check-in.</p>
+          <div className="insight-footer">
+            <p className="insight-context">Based on your latest wellness check-in.</p>
+            <button type="button" className="insight-link" onClick={() => onNavigate('wellness')}>
+              View wellness
+            </button>
+          </div>
         </Card>
       </div>
 

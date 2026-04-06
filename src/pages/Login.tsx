@@ -29,11 +29,19 @@ export const Login: React.FC<LoginProps> = ({ onLogin, onCreateAccount }) => {
   return (
     <div className="login-container">
       <div className="login-hero">
+        <div className="login-kicker-row">
+          <span className="login-kicker">Local profile access</span>
+          <span className="login-kicker secondary">On-device</span>
+        </div>
         <div className="login-icon-shell">
           <Stethoscope size={44} />
         </div>
         <h1>Welcome back</h1>
         <p>Use your saved local profile name to get back into {APP_NAME}.</p>
+        <div className="login-meta-strip">
+          <span>No password required</span>
+          <span>Fast re-entry</span>
+        </div>
       </div>
 
       <Card className="login-card">

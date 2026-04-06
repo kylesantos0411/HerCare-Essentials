@@ -19,6 +19,9 @@ export const Splash: React.FC<SplashProps> = ({ onComplete }) => {
 
   return (
     <div className="splash-container">
+      <div className="splash-grid" aria-hidden="true"></div>
+      <div className="splash-orbital-ring ring-1" aria-hidden="true"></div>
+      <div className="splash-orbital-ring ring-2" aria-hidden="true"></div>
       <div className="splash-content">
         <div className="splash-logo-container">
           <HeartPulse size={64} className="splash-icon" />

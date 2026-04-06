@@ -34,7 +34,7 @@ interface StudyProps {
 
 const RING_RADIUS = 42;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-const CUSTOM_MINUTES_DEFAULT = '45';
+const CUSTOM_MINUTES_DEFAULT = '25';
 
 function parseCustomMinutes(value: string) {
   const parsedValue = Number(value);
@@ -195,7 +195,7 @@ export const Study: React.FC<StudyProps> = ({
             <span>
               {customSelectionActive
                 ? `Using ${getStudyPresetLabel(timer.selectedMinutes)} right now.`
-                : 'Type the time na gusto mo today.'}
+                : 'Type the focus length you want today.'}
             </span>
           </div>
 
@@ -210,7 +210,7 @@ export const Study: React.FC<StudyProps> = ({
                 value={customMinutesInput}
                 onChange={(event) => setCustomMinutesInput(event.target.value)}
                 disabled={timer.status === 'running'}
-                placeholder="45"
+                placeholder="25"
               />
               <span>mins</span>
             </label>

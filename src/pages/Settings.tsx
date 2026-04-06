@@ -4,6 +4,7 @@ import {
   BellRing,
   ChevronLeft,
   Clock3,
+  Download,
   HeartHandshake,
   Link2,
   MonitorSmartphone,
@@ -22,6 +23,10 @@ interface SettingsProps {
   onNightShiftChange: (enabled: boolean) => void;
   onLogout: () => void;
   showPartnerTools: boolean;
+  onCheckForUpdates: () => void;
+  isCheckingForUpdates: boolean;
+  appUpdateStatusMessage: string;
+  appUpdateStatusTone: 'neutral' | 'success' | 'warning' | 'error';
 }
 
 export const Settings: React.FC<SettingsProps> = ({
@@ -31,6 +36,10 @@ export const Settings: React.FC<SettingsProps> = ({
   onNightShiftChange,
   onLogout,
   showPartnerTools,
+  onCheckForUpdates,
+  isCheckingForUpdates,
+  appUpdateStatusMessage,
+  appUpdateStatusTone,
 }) => {
   const [name] = useLocalStorage('hercare_user_name', '');
   const [shiftPreference, setShiftPreference] = useLocalStorage<ShiftType>('hercare_shift_preference', 'Night Duty');
@@ -46,6 +55,19 @@ export const Settings: React.FC<SettingsProps> = ({
         </button>
         <h1>Settings</h1>
       </header>
+
+      <section className="settings-hero">
+        <Card className="settings-hero-card">
+          <p className="settings-hero-kicker">Workspace</p>
+          <div className="settings-hero-row">
+            <div>
+              <h2>{APP_NAME}</h2>
+              <p>{name || 'Your profile'} is using a calm, shift-friendly setup.</p>
+            </div>
+            <span className="settings-hero-pill">{nightShiftEnabled ? 'Dark ready' : 'Light ready'}</span>
+          </div>
+        </Card>
+      </section>
 
       <section className="settings-section">
         <h3>Profile</h3>
@@ -158,6 +180,33 @@ export const Settings: React.FC<SettingsProps> = ({
             </div>
             <span className="settings-value">{nightShiftEnabled ? 'Dark' : 'Light'}</span>
           </div>
+        </Card>
+      </section>
+
+      <section className="settings-section">
+        <h3>App</h3>
+        <Card className="settings-card">
+          <button className="settings-link-item" onClick={onCheckForUpdates} disabled={isCheckingForUpdates}>
+            <div className="settings-icon-name">
+              <div className="icon-wrapper variant-accent">
+                <Download size={20} />
+              </div>
+              <div className="settings-label-stack">
+                <span>Check for Updates</span>
+                <small className="settings-item-hint">Looks for a newer APK on your GitHub release page</small>
+              </div>
+            </div>
+            <span className="settings-action">{isCheckingForUpdates ? 'Checking...' : 'Check now'}</span>
+          </button>
+
+          {appUpdateStatusMessage && (
+            <>
+              <div className="settings-divider"></div>
+              <div className={`settings-update-note ${appUpdateStatusTone}`}>
+                <p>{appUpdateStatusMessage}</p>
+              </div>
+            </>
+          )}
         </Card>
       </section>
 
