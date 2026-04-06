@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 
 def releaseSigningPropertiesFile = rootProject.file('release-signing.properties')
 def releaseSigningProperties = new Properties()
-def hercareApplicationId = System.getenv('HERCARE_APPLICATION_ID') ?: "com.hercare.app"
+def hercareApplicationId = System.getenv('HERCARE_APPLICATION_ID') ?: "com.hercare.essentials"
 
 if (releaseSigningPropertiesFile.exists()) {
     releaseSigningProperties.load(new FileInputStream(releaseSigningPropertiesFile))

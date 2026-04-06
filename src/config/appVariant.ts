@@ -49,7 +49,7 @@ export function normalizeAppVariant(value: string | undefined | null): AppVarian
     return 'simple';
   }
 
-  return 'personal';
+  return 'simple';
 }
 
 export const APP_VARIANT = normalizeAppVariant(import.meta.env.VITE_APP_VARIANT);

@@ -5,7 +5,7 @@ param(
   [switch]$Release,
   [switch]$Bundle,
   [ValidateSet('personal', 'simple')]
-  [string]$AppVariant = 'personal'
+  [string]$AppVariant = 'simple'
 )
 
 Set-StrictMode -Version Latest

@@ -9,7 +9,7 @@ function normalizeAppVariant(value: string | undefined) {
     return 'simple';
   }
 
-  return 'personal';
+  return 'simple';
 }
 
 const appVariant = normalizeAppVariant(process.env.HERCARE_APP_VARIANT ?? process.env.VITE_APP_VARIANT);

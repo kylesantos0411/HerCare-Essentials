@@ -46,7 +46,7 @@ async function ensureStudyAlertChannel() {
   await LocalNotifications.createChannel({
     id: STUDY_ALERT_CHANNEL_ID,
     name: 'Study timer',
-    description: 'Focus timer completion reminders from HerCare.',
+    description: 'Focus timer completion reminders from HerCare Essentials.',
     importance: 4,
     visibility: 1,
     sound: STUDY_ALERT_SOUND,

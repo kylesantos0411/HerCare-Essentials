@@ -34,7 +34,7 @@ async function ensurePartnerChannel() {
   await LocalNotifications.createChannel({
     id: PARTNER_ALERT_CHANNEL_ID,
     name: 'Partner check-ins',
-    description: 'Real-time partner check-in alerts from HerCare.',
+    description: 'Real-time partner check-in alerts from HerCare Essentials.',
     importance: 4,
     visibility: 1,
     vibration: true,

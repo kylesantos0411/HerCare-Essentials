@@ -1,6 +1,6 @@
 import { APP_VERSION, GITHUB_LATEST_RELEASE_URL } from './appInfo';
 
-const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/kylesantos0411/HerCare/releases/latest';
+const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/kylesantos0411/HerCare-Essentials/releases/latest';
 const APK_ASSET_PATTERN = /\.apk$/i;
 export const APP_UPDATE_SNOOZE_MS = 12 * 60 * 60 * 1000;
 

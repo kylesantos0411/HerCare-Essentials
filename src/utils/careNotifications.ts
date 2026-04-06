@@ -132,7 +132,7 @@ async function ensureNotificationChannel() {
   await LocalNotifications.createChannel({
     id: CARE_CHANNEL_ID,
     name: 'Care reminders',
-    description: 'Hydration, meals, and rest reminders from HerCare.',
+    description: 'Hydration, meals, and rest reminders from HerCare Essentials.',
     importance: 4,
     visibility: 1,
     vibration: true,
