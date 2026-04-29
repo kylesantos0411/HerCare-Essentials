@@ -71,7 +71,7 @@ npm run apk:debug
 
 The shareable APK is generated at:
 
-`android/app/build/outputs/apk/debug/HerCare-Essentials-v1.0.1.apk`
+`android/app/build/outputs/apk/debug/HerCare-Essentials-v1.0.2.apk`
 
 ### 6. Build the signed Android release APK
 
@@ -81,7 +81,7 @@ npm run apk:release
 
 The shareable APK is generated at:
 
-`android/app/build/outputs/apk/release/HerCare-Essentials-v1.0.1-release.apk`
+`android/app/build/outputs/apk/release/HerCare-Essentials-v1.0.2-release.apk`
 
 ### 7. Build the signed Android App Bundle
 
@@ -91,7 +91,7 @@ npm run aab:release
 
 The Play Store bundle is generated at:
 
-`android/app/build/outputs/bundle/release/HerCare-Essentials-v1.0.1-release.aab`
+`android/app/build/outputs/bundle/release/HerCare-Essentials-v1.0.2-release.aab`
 
 ## Firebase Notes
 

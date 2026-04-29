@@ -1,6 +1,7 @@
 import { APP_VERSION, GITHUB_LATEST_RELEASE_URL } from './appInfo';
 
 const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/kylesantos0411/HerCare-Essentials/releases/latest';
+const ESSENTIALS_APK_ASSET_PATTERN = /^HerCare-Essentials-v.+\.apk$/i;
 const APK_ASSET_PATTERN = /\.apk$/i;
 export const APP_UPDATE_SNOOZE_MS = 12 * 60 * 60 * 1000;
 
@@ -22,7 +23,7 @@ interface GitHubReleaseAsset {
   name?: string;
 }
 
-interface GitHubLatestReleaseResponse {
+export interface GitHubLatestReleaseResponse {
   tag_name?: string;
   html_url?: string;
   published_at?: string;
@@ -61,7 +62,14 @@ export function compareAppVersions(left: string, right: string) {
   return 0;
 }
 
-function parseLatestRelease(payload: GitHubLatestReleaseResponse): AppUpdateInfo | null {
+function matchesAsset(asset: GitHubReleaseAsset, pattern: RegExp) {
+  return (
+    (typeof asset.name === 'string' && pattern.test(asset.name)) ||
+    (typeof asset.browser_download_url === 'string' && pattern.test(asset.browser_download_url))
+  );
+}
+
+export function parseLatestAppUpdateRelease(payload: GitHubLatestReleaseResponse): AppUpdateInfo | null {
   const tagName = typeof payload.tag_name === 'string' ? payload.tag_name : '';
   const version = normalizeVersion(tagName);
 
@@ -71,11 +79,8 @@ function parseLatestRelease(payload: GitHubLatestReleaseResponse): AppUpdateInfo
 
   const assets = Array.isArray(payload.assets) ? payload.assets : [];
   const apkAsset =
-    assets.find((asset) => typeof asset.name === 'string' && APK_ASSET_PATTERN.test(asset.name)) ??
-    assets.find(
-      (asset) =>
-        typeof asset.browser_download_url === 'string' && APK_ASSET_PATTERN.test(asset.browser_download_url),
-    ) ??
+    assets.find((asset) => matchesAsset(asset, ESSENTIALS_APK_ASSET_PATTERN)) ??
+    assets.find((asset) => matchesAsset(asset, APK_ASSET_PATTERN)) ??
     null;
 
   return {
@@ -101,7 +106,7 @@ export async function fetchLatestAppUpdate(signal?: AbortSignal) {
 
   const payload = (await response.json()) as GitHubLatestReleaseResponse;
 
-  return parseLatestRelease(payload);
+  return parseLatestAppUpdateRelease(payload);
 }
 
 export function hasNewerAppUpdate(update: AppUpdateInfo | null, currentVersion = APP_VERSION) {
